@@ -27,6 +27,7 @@ int main() {
 		printf("Digite o número para realizar a ação: ");
 
 		leu = scanf("%d", &opcao);
+		
 		// descarta o que sobrou no teclado até o Enter
 		lixo = 'a';
 		while (lixo != '\n') {
@@ -60,14 +61,14 @@ int main() {
 					if (numero >= 0) {
 						despesas[quantidade] = numero;
 						quantidade += 1;
-						printf("Despesa registrada com sucesso!\n");
+						printf("\nDespesa registrada com sucesso!\n");
 					}
 					else {
-						printf("A despesa não pode ser negativa!\n");
+						printf("\nA despesa não pode ser negativa!\n");
 					}
 				}
 				else {
-					printf("Digite um número válido!\n");
+					printf("\nDigite um número válido!\n");
 				}
 
 				if (quantidade >= 10) {
@@ -98,7 +99,7 @@ int main() {
 
 		//Consultar quartos (ler)
 		if (opcao == 2) {
-			int op;
+			int sub;
 
 			if (quantidade == 0) {
 				printf("\nNão há despesas registradas.\n");
@@ -109,23 +110,26 @@ int main() {
 				printf("2 - Exibir total e média\n");
 				printf("3 - Exibir maior e menor despesa\n");
 				printf("Escolha: ");
-				leu = scanf("%d", &op);
+				leu = scanf("%d", &sub);
 				lixo = 'a';
 				while (lixo != '\n') {
 					scanf("%c", &lixo);
 				}
 				if (leu != 1) {
-					op = 0;
+					sub = 0;
 				}
 				printf("\n");
-
-				if (op == 1) {
+                
+                // Exibir todas as despesas
+				if (sub == 1) {
 					for (i = 0; i < quantidade; i++) {
 						printf("Despesa %d: R$ %.2f\n", i + 1, despesas[i]);
 					}
 					printf("\nPosições livres: %d\n", 10 - quantidade);
 				}
-				else if (op == 2) {
+				
+				// Mostra a soma das despesas e a media 
+				else if (sub == 2) {
 					float total = 0;
 
 					for (i = 0; i < quantidade; i++) {
@@ -134,17 +138,21 @@ int main() {
 					printf("Total: R$ %.2f\n", total);
 					printf("Média: R$ %.2f\n", total / quantidade);
 				}
-				else if (op == 3) {
+				
+				// mostra a maior e menor despesa
+				else if (sub == 3) {
 					float maior = despesas[0];
 					float menor = despesas[0];
 					int posMaior = 0;
 					int posMenor = 0;
 
 					for (i = 1; i < quantidade; i++) {
+					    // obeserva se despesa[i] é maior e se for troca o valor do maior
 						if (despesas[i] > maior) {
 							maior = despesas[i];
 							posMaior = i;
 						}
+						// obeserva se despesa[i] é menor e se for troca o valor do maior
 						if (despesas[i] < menor) {
 							menor = despesas[i];
 							posMenor = i;
@@ -159,15 +167,15 @@ int main() {
 			}
 		}
 
-		//Alterar hospedagem(update)
+		//Alterar despesa(update)
 		if (opcao == 3) {
 			resp = 's';
-
+           // testa se a alguma despesa registrada
 			if (quantidade == 0) {
 				printf("\nNão há despesas registradas.\n");
 				resp = 'n';
 			}
-
+          
 			while (resp == 's' || resp == 'S') {
 				printf("\n=== Alterar despesas ===\n");
 				for (i = 0; i < quantidade; i++) {
@@ -175,6 +183,7 @@ int main() {
 				}
 
 				printf("\nQual despesa deseja alterar (1 a %d): ", quantidade);
+				
 				leu = scanf("%d", &encontra);
 				lixo = 'a';
 				while (lixo != '\n') {
@@ -183,9 +192,9 @@ int main() {
 				if (leu != 1) {
 					encontra = 0;
 				}
-
+               
 				if (encontra >= 1 && encontra <= quantidade) {
-					printf("A despesa %d vale R$ %.2f.\n", encontra, despesas[encontra - 1]);
+					printf("\nA despesa %d vale R$ %.2f.\n", encontra, despesas[encontra - 1]);
 					printf("Digite o novo valor: ");
 					leu = scanf("%f", &numero);
 					lixo = 'a';
@@ -196,19 +205,19 @@ int main() {
 					if (leu == 1) {
 						if (numero >= 0) {
 							despesas[encontra - 1] = numero;
-							printf("Despesa alterada com sucesso!\n");
+							printf("\nDespesa alterada com sucesso!\n");
 							printf("Agora a despesa %d vale R$ %.2f.\n", encontra, despesas[encontra - 1]);
 						}
 						else {
-							printf("A despesa não pode ser negativa!\n");
+							printf("\nA despesa não pode ser negativa!\n");
 						}
 					}
 					else {
-						printf("Valor inválido.\n");
+						printf("\nValor inválido.\n");
 					}
 				}
 				else {
-					printf("Despesa não encontrada, existem %d despesa(s).\n", quantidade);
+					printf("\nDespesa não encontrada, existem %d despesa(s).\n", quantidade);
 				}
 
 				resp = 'x';
@@ -220,7 +229,7 @@ int main() {
 						scanf("%c", &lixo);
 					}
 					if (resp != 's' && resp != 'S' && resp != 'n' && resp != 'N') {
-						printf("Digitação inválida, escreva novamente.\n");
+						printf("\nDigitação inválida, escreva novamente.\n");
 					}
 				}
 			}
@@ -257,7 +266,7 @@ int main() {
 					for (i = 0; i < quantidade; i++) {
 						printf("Despesa %d: R$ %.2f\n", i + 1, despesas[i]);
 					}
-
+                    //lê qual despesa quer apagar
 					printf("\nQual despesa deseja deletar (1 a %d): ", quantidade);
 					leu = scanf("%d", &encontra);
 					lixo = 'a';
@@ -267,7 +276,7 @@ int main() {
 					if (leu != 1) {
 						encontra = 0;
 					}
-
+                    // Observa se encontra é uma posiçao valida
 					if (encontra >= 1 && encontra <= quantidade) {
 						printf("\nDespesa %d: R$ %.2f\n", encontra, despesas[encontra - 1]);
 
@@ -278,6 +287,8 @@ int main() {
 							while (lixo != '\n') {
 								scanf("%c", &lixo);
 							}
+
+
 
 							if (resp2 == 's' || resp2 == 'S') {
 								// puxa as despesas seguintes para trás, mantendo o vetor em ordem
@@ -294,12 +305,18 @@ int main() {
 							else {
 								printf("Digitação inválida, digite novamente...\n\n");
 							}
+							
+							
+							
+							
 						}
 					}
 					else {
 						printf("Despesa não encontrada, existem %d despesa(s).\n", quantidade);
 					}
 				}
+
+
 
 				else if (sub == 2) {
 					while (resp2 != 's' && resp2 != 'S' && resp2 != 'n' && resp2 != 'N') {
@@ -326,6 +343,7 @@ int main() {
 					}
 				}
 
+
 				else {
 					printf("Opção inválida.\n");
 				}
@@ -347,6 +365,9 @@ int main() {
 						}
 					}
 				}
+				
+				
+				
 			}
 		}
 
